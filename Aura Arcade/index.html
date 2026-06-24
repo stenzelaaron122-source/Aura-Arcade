@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Arcade Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="custom-cursor"></div>
+
+    <div class="aurora-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="glass-card" id="glass-card">
+        
+        <header>
+          <h1 class="main-title">AURA <span>ARCADE</span></h1>
+          <div class="xp-container">
+            <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+            <p class="xp-text">Lvl <span id="level-display">1</span> | <span id="xp-display">0</span> / <span id="xp-max">100</span> XP</p>
+          </div>
+        </header>
+
+        <nav class="menu">
+          <button class="menu-btn active" onclick="switchGame('game1', this)">🤖 Ausreden</button>
+          <button class="menu-btn" onclick="switchGame('game2', this)">🪙 Münze</button>
+          <button class="menu-btn" onclick="switchGame('game3', this)">🔊 Sound</button>
+          <button class="menu-btn" onclick="switchGame('game4', this)">🍪 Klicker</button>
+          <button class="menu-btn" onclick="switchGame('game5', this)">🔮 Kugel</button>
+          <button class="menu-btn" onclick="switchGame('game6', this)">🎯 Raten</button>
+          <button class="menu-btn" onclick="switchGame('game7', this)">🎨 Farbe</button>
+          <button class="menu-btn" onclick="switchGame('game8', this)">⏱️ Reflex</button>
+          <button class="menu-btn" onclick="switchGame('game9', this)">📝 Insult</button>
+          <button class="menu-btn" onclick="switchGame('game10', this)">🎰 Slot</button>
+        </nav>
+
+        <div class="content-wrapper">
+          <section id="game1" class="game-section active">
+            <h2>Der Ausreden-Kombinator</h2>
+            <p class="subtitle">Eleganz in jeder Ausrede.</p>
+            <div class="display-box"><p id="excuse-text" class="elegant-text">Warte auf Eingabe...</p></div>
+            <button id="generate-btn" class="action-btn">Generieren</button>
+          </section>
+
+          <section id="game2" class="game-section">
+            <h2>3D Münzwurf</h2>
+            <p class="subtitle">Die Physik entscheidet.</p>
+            <div class="coin-scene">
+              <div id="coin" class="coin">
+                <div class="coin-face coin-front">👑</div>
+                <div class="coin-face coin-back">🪙</div>
+              </div>
+            </div>
+            <button id="flip-btn" class="action-btn" style="margin-top: 30px;">Werfen</button>
+          </section>
+
+          <section id="game3" class="game-section">
+            <h2>Haptisches Soundboard</h2>
+            <p class="subtitle">Mit Ripple-Effekt.</p>
+            <div class="soundboard-grid">
+              <button class="sound-btn ripple-btn" onclick="playSound('tada', this)">🎉 Tadaa</button>
+              <button class="sound-btn ripple-btn" onclick="playSound('airhorn', this)">📯 Airhorn</button>
+              <button class="sound-btn ripple-btn" onclick="playSound('fail', this)">📉 Fail</button>
+              <button class="sound-btn ripple-btn" onclick="playSound('bruh', this)">🗿 Bruh</button>
+            </div>
+          </section>
+
+          <section id="game4" class="game-section">
+            <h2>Keks-Ökonomie</h2>
+            <p class="subtitle">Tippe für maximalen Profit.</p>
+            <div class="clicker-box">
+              <div id="cookie" onclick="clickCookie(event)">🍪</div>
+              <h3 id="counter-display">Score: <span id="score-val">0</span></h3>
+            </div>
+            <button id="upgrade-btn" class="action-btn secondary" onclick="buyUpgrade()" disabled>Upgrade (20)</button>
+          </section>
+
+          <section id="game5" class="game-section">
+            <h2>Die Sphäre</h2>
+            <p class="subtitle">Stell eine Frage, erhalte eine Wahrheit.</p>
+            <div class="display-box"><p id="ball-text" class="elegant-text">Das Orakel ruht...</p></div>
+            <button class="action-btn" onclick="askEightBall()">Befragen</button>
+          </section>
+
+          <section id="game6" class="game-section">
+            <h2>Zahlen-Matrix</h2>
+            <p class="subtitle">Finde die Anomalie (1-20).</p>
+            <input type="number" id="guess-input" min="1" max="20" placeholder="1-20">
+            <button class="action-btn" onclick="checkGuess()">Bestätigen</button>
+            <p id="guess-message" class="elegant-text mt-3"></p>
+          </section>
+
+          <section id="game7" class="game-section">
+            <h2>Chroma Studio</h2>
+            <p class="subtitle">Entdecke neue Harmonien.</p>
+            <div id="color-box" class="color-showcase">#FFFFFF</div>
+            <button class="action-btn" onclick="generateColor()">Mischen</button>
+          </section>
+
+          <section id="game8" class="game-section">
+            <h2>Synapsen-Test</h2>
+            <p class="subtitle">Reagiere beim Farbwechsel.</p>
+            <button id="reflex-btn" class="action-btn reflex-target" onclick="clickReflex()">Initialisieren</button>
+            <p id="reflex-time" class="elegant-text mt-3"></p>
+          </section>
+
+          <section id="game9" class="game-section">
+            <h2>Poetische Beleidigung</h2>
+            <p class="subtitle">Shakespeare wäre stolz.</p>
+            <div class="display-box"><p id="insult-text" class="elegant-text">...</p></div>
+            <button class="action-btn" onclick="generateInsult()">Verfassen</button>
+          </section>
+
+          <section id="game10" class="game-section">
+            <h2>Minimal Slot</h2>
+            <p class="subtitle">Flüssige Walzen-Action.</p>
+            <div class="slot-container">
+              <div class="slot" id="slot1">🍒</div>
+              <div class="slot" id="slot2">🍋</div>
+              <div class="slot" id="slot3">🍇</div>
+            </div>
+            <button id="slot-btn" class="action-btn" onclick="spinSlot()">Drehen</button>
+            <p id="slot-message" class="elegant-text mt-3"></p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
